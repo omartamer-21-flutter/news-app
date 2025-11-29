@@ -1,0 +1,61 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../providers/theme_provider.dart';
+
+class CustomScaffold extends StatefulWidget {
+  const CustomScaffold(this.onHomeClick,{super.key, this.title, this.actions, required this.body,});
+  final String? title ;
+  final List<Widget>? actions;
+  final Widget body;
+  final VoidCallback onHomeClick;
+
+  @override
+  State<CustomScaffold> createState() => _CustomScaffoldState();
+}
+
+class _CustomScaffoldState extends State<CustomScaffold> {
+  String selectedTheme = 'light';
+
+  @override
+  Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        scrolledUnderElevation: 0,
+        title:Text(widget.title??'') ,
+        actions: widget.actions,
+      ),
+      drawer: Drawer(
+        child: Column(
+          children: [
+            DrawerHeader(child: Center(child: Text('News App'))),
+            ListTile(
+              onTap: () {
+                widget.onHomeClick();
+                Navigator.pop(context);
+              },
+              title: Text('Go to Home '),
+
+              leading: Icon(CupertinoIcons.home),
+            ),
+            ListTile(
+              onTap: () {
+                themeProvider.setTheme =
+                themeProvider.isDark
+                    ? ThemeMode.light
+                    : ThemeMode.dark;
+              },
+              title: Text(themeProvider.isDark ? "Dark" : "Light"),
+              leading: Icon(themeProvider.isDark? Icons.dark_mode:Icons.light_mode),
+            ),
+          ],
+        ),
+      ),
+      body: widget.body,
+    );
+  }
+}
